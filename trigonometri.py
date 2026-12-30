@@ -31,7 +31,8 @@ st.components.v1.html(tulisan_html,height=200)
 if "kumpulan" not in st.session_state:
     st.session_state["kumpulan"] = {"kover":True,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
 
 #=============
 
@@ -1078,6 +1079,36 @@ def modul13():
         </iframe>
         '''
     st.components.v1.html(tulisan_html1,height=1500)
+
+
+def Ujian():
+    st.title("Pengumpulan Ujian Akhir Semester Mahasiswa")
+    st.write("Silahkan isi identitas dan pengumpulan tugas")
+    alamat_GS = 'https://docs.google.com/forms/u/0/d/e/1FAIpQLScqqRRaPyjfZF-yhiAEPkpF33Hfzg-4khZc8q2oCpuxhTLMFg/formResponse'
+    with st.form(key='UASTrigonometri',clear_on_submit=True):
+        nama = st.text_input('Masukan Nama Kelompok',key='nama5')
+        kelas = st.text_input('Masukan Angkatan Kelas',key='kelas5')
+        masukan1 = st.text_input('Masukan Hasil Paper link drive di sini',key='masukan5')
+        masukan2 = st.text_input('Masukan Kegiatan Kegiatan link drive di sini',key='masukan7')
+        masukan3 = st.text_input('Masukan Video Presentase drive di sini',key='masukan6')
+        tombol1 = st.form_submit_button("Kirimkan UAS")
+    if tombol1:
+        if nama.strip()=='' and nim.strip()=='' and masukan.strip()=='':
+            st.error("Pengisian data kurang lengkap")
+        else:
+            data1 = {"entry.639822966":nama,
+                     "entry.455287035":kelas,
+                         "entry.144980705":masukan1,
+                         "entry.1882852646":masukan2,
+                     "entry.1673179163":masukan3}
+            try:
+                respon = requests.post(alamat_GS,data=data1,timeout=10)
+                if respon.status_code==200:
+                    st.success("Data Anda sudah di simpan")
+                else:
+                    st.error("Data Anda gagal di simpan")
+            except Exception as e:
+                st.error(f"Ada kesalahan sistem: {e}")
 #==============
 
 if st.session_state["kumpulan"]["kover"]:
@@ -1112,6 +1143,8 @@ if st.session_state["kumpulan"]["pertemuan12"]:
     modul12()
 if st.session_state["kumpulan"]["pertemuan13"]:
     modul13()
+if st.session_state["kumpulan"]["uas"]:
+    Ujian()
 if st.session_state["kumpulan"]["diskusian"]:
     diskusi()
 
@@ -1122,87 +1155,110 @@ if st.session_state["kumpulan"]["diskusian"]:
 if st.sidebar.button("Latar"):
     st.session_state["kumpulan"] = {"kover":True,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("RPS dan Referensi"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":True,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Test Diagnosa"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":True,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 1"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":True, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 2"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":True, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 3"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":True,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 4"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":True,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 5"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":True,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 6"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":True,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 7"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":True,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 8"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":True,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 9"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":True,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":True,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 10"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":True,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":True,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 11"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":True,"pertemuan12":False,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":True,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 12"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":True,"pertemuan13":False,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":True,"pertemuan13":False,
+                                    "uas":False,"diskusian":False}
     st.rerun()
 if st.sidebar.button("Pertemuan 13"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":True,"diskusian":False}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":True,
+                                    "uas":False,"diskusian":False}
+    st.rerun()
+if st.sidebar.button("Ujian Akhir Semester"):
+    st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
+                                    "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":True,"diskusian":False}
     st.rerun()
 st.sidebar.markdown("---")
 if st.sidebar.button("Forum Diskusi"):
     st.session_state["kumpulan"] = {"kover":False,"referensi":False,"diagnosa":False,"pertemuan1":False, "pertemuan2":False, "pertemuan3":False,
                                     "pertemuan4":False,"pertemuan5":False,"pertemuan6":False,"pertemuan7":False,"pertemuan8":False,
-                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,"diskusian":True}
+                                    "pertemuan9":False,"pertemuan10":False,"pertemuan11":False,"pertemuan12":False,"pertemuan13":False,
+                                    "uas":False,"diskusian":True}
     st.rerun()
 
